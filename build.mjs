@@ -10,6 +10,7 @@ async function save(file,content){const dest=path.join(out,file);await mkdir(pat
 for(const file of styles)await save(file,await readFile(path.join(source,file),'utf8'));
 for(const file of pages){
   let html=await readFile(path.join(source,file),'utf8');
+  const hasGem=html.includes('href="/gem/"');
   const prefix=file==='index.html'?'./':'../';
   // Never execute the account/onboarding shell or website worker on a new origin.
   html=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<link\b[^>]*\brel=["']manifest["'][^>]*>/gi,'');
@@ -19,6 +20,8 @@ for(const file of pages){
     const dest=local?prefix+url.slice(1):old+url;
     return attr.replace(url,dest);
   });
+  // Gem is an internal module of the existing official site, not a second account origin.
+  if(hasGem&&!html.includes('href="'+old+'/gem/"'))throw Error('Missing canonical Gem UI link in '+file);
   html=html.replace('</head>',`<link rel="stylesheet" href="${prefix}public-mirror.css"><script defer src="${prefix}public-mirror.js"></script>${file==='ip/index.html'?'<script defer src="../ip/ip.js"></script>':''}</head>`);
   html=html.replace('</header>','<div class="mirror-tools"><button type="button" id="mirror-lang">English</button></div></header>');
   // Keep the complete published policy and public IP content. Refuse new unexpected executable embeds.

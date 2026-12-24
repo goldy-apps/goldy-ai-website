@@ -1,3 +1,5 @@
 # Goldy AI official public website mirror
 
 Public website at goldyai.top, sourced from the existing public goldy-apps/goldy-apps.github.io main branch. Only five already-published brand pages (home, privacy, terms, security, IP) and their public styling are compiled into the Pages artifact. No private files, internal rules, credentials, account data, backend or service worker are copied. App and account links remain on https://goldy-apps.github.io/ to preserve existing sign-in, PWA and storage origins. Brand-page paths stay on the parallel site. Public source updates are rebuilt twice daily and can be synchronized manually using the repository workflow. No paid infrastructure. Do not configure a custom domain on the original root Pages repository.
+
+Gem UI is linked as an internal site module on the existing origin (https://goldy-apps.github.io/gem/), preserving shared Goldy Account and existing app permissions. The public mirror rebuild verifies this link; it does not create a second Gem account or backend.
